@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c14">
+<title>姜景宸 · 博客</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== 设计令牌 · Neon Grid ===================== */
+  :root{
+    /* 暗色 = 默认科技主题 */
+    --bg:#080c14;
+    --bg-2:#0d1420;
+    --surface:rgba(17,25,40,.72);
+    --surface-solid:#111a2b;
+    --surface-2:#162134;
+    --ink:#eaf2ff;
+    --ink-2:#b9c7dc;
+    --muted:#7c8ca6;
+    --faint:#52627c;
+    --line:#1d2940;
+    --line-2:#2b3b58;
+    --accent:#22d3ee;
+    --accent-2:#a78bfa;
+    --accent-soft:rgba(34,211,238,.10);
+    --accent-glow:rgba(34,211,238,.35);
+    --success:#34d399;
+    --code-bg:#0b1220;
+    --grid:rgba(90,130,180,.055);
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 8px 30px -12px rgba(0,0,0,.7),0 0 0 1px rgba(34,211,238,.05);
+    --shadow-lg:0 20px 50px -16px rgba(0,0,0,.8),0 0 30px -12px rgba(34,211,238,.25);
+
+    --r-sm:8px;
+    --r-md:12px;
+    --r-lg:16px;
+    --r-pill:999px;
+
+    --font-sans:'Inter','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+    --font-display:'Space Grotesk','Inter','PingFang SC','Microsoft YaHei',sans-serif;
+    --font-mono:'JetBrains Mono','SFMono-Regular',Consolas,Menlo,monospace;
+
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --ease-spring:cubic-bezier(.34,1.4,.64,1);
+  }
+
+  [data-theme="light"]{
+    --bg:#f2f6fb;
+    --bg-2:#e6edf6;
+    --surface:rgba(255,255,255,.82);
+    --surface-solid:#ffffff;
+    --surface-2:#f6f9fd;
+    --ink:#0b1728;
+    --ink-2:#33445e;
+    --muted:#6b7d96;
+    --faint:#96a6bc;
+    --line:#d9e3ef;
+    --line-2:#c6d4e5;
+    --accent:#0e7490;
+    --accent-2:#6d28d9;
+    --accent-soft:rgba(14,116,144,.09);
+    --accent-glow:rgba(14,116,144,.25);
+    --success:#059669;
+    --code-bg:#eef3f9;
+    --grid:rgba(30,70,120,.05);
+
+    --shadow-sm:0 1px 2px rgba(20,40,70,.05);
+    --shadow-md:0 10px 30px -14px rgba(20,40,70,.22),0 0 0 1px rgba(14,116,144,.05);
+    --shadow-lg:0 20px 44px -18px rgba(20,40,70,.30),0 0 26px -12px rgba(14,116,144,.20);
+  }
+
+  /* ===================== 基础 ===================== */
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+
+  body{
+    position:relative;
+    font-family:var(--font-sans);
+    background:var(--bg);
+    color:var(--ink-2);
+    font-size:15.5px;
+    line-height:1.75;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    transition:background-color .35s var(--ease),color .35s var(--ease);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(ellipse 85% 65% at 50% 18%,black,transparent 88%);
+    mask-image:radial-gradient(ellipse 85% 65% at 50% 18%,black,transparent 88%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 10% 2%,var(--accent-soft),transparent 70%),
+      radial-gradient(560px 440px at 90% 20%,rgba(167,139,250,.10),transparent 70%);
+  }
+
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--accent);color:#06121b;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+  /* ===================== 顶栏 ===================== */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:var(--bg);
+    background:color-mix(in srgb,var(--bg) 78%,transparent);
+    backdrop-filter:saturate(160%) blur(18px);
+    -webkit-backdrop-filter:saturate(160%) blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);
+    opacity:.55;pointer-events:none;
+  }
+  .header-inner{
+    max-width:1120px;margin:0 auto;padding:0 32px;
+    height:68px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-size:19px;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em;display:flex;align-items:center;gap:11px;
+    transition:opacity .2s;
+  }
+  .brand:hover{opacity:.86;}
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;flex:none;
+    background:var(--accent);animation:pulse 2.4s ease-in-out infinite;
+  }
+  .brand small{
+    font-family:var(--font-mono);font-size:10px;font-weight:500;
+    color:var(--muted);letter-spacing:.1em;
+    padding-left:11px;border-left:1px solid var(--line-2);
+  }
+
+  .nav{display:flex;align-items:center;gap:4px;}
+  .nav a{
+    position:relative;
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.03em;
+    color:var(--muted);padding:8px 13px;border-radius:var(--r-sm);
+    transition:color .2s,background-color .2s;
+  }
+  .nav a::before{content:"/ ";color:var(--faint);}
+  .nav a:hover{color:var(--ink);background:var(--surface-2);}
+  .nav a.active{color:var(--accent);text-shadow:0 0 14px var(--accent-glow);}
+  .nav a.active::after{
+    content:"";position:absolute;left:13px;right:13px;bottom:3px;height:1px;
+    background:var(--accent);box-shadow:0 0 8px var(--accent);
+  }
+
+  .theme-btn{
+    width:36px;height:36px;border-radius:var(--r-sm);
+    border:1px solid var(--line-2);background:var(--surface);
+    color:var(--accent);cursor:pointer;
+    display:grid;place-items:center;font-size:15px;
+    margin-left:10px;transition:all .25s var(--ease);
+  }
+  .theme-btn:hover{
+    border-color:var(--accent);transform:translateY(-1px);
+    box-shadow:0 0 16px -4px var(--accent-glow),inset 0 0 12px -6px var(--accent-glow);
+  }
+
+  /* ===================== 通用容器 ===================== */
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  .narrow{max-width:760px;margin:0 auto;padding:0 32px;}
+
+  /* ===================== 首页 Hero ===================== */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:92px 0 76px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(460px 300px at 16% 30%,var(--accent-soft),transparent 72%),
+      radial-gradient(420px 320px at 74% 18%,rgba(167,139,250,.09),transparent 72%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:1;
+    display:flex;gap:38px;align-items:flex-start;
+  }
+  .avatar-wrap{position:relative;flex:none;}
+  .avatar-wrap::before{
+    content:"";position:absolute;inset:-8px;border-radius:24px;
+    border:1px solid var(--line-2);animation:spin 22s linear infinite;
+  }
+  .avatar-wrap::after{
+    content:"";position:absolute;inset:-3px;border-radius:19px;
+    border:1px dashed color-mix(in srgb,var(--accent) 35%,transparent);
+    animation:spinReverse 30s linear infinite;
+  }
+  .avatar{
+    width:92px;height:92px;border-radius:18px;flex:none;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    color:#fff;display:grid;place-items:center;
+    font-family:var(--font-display);font-size:42px;font-weight:700;
+    box-shadow:0 0 32px -8px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.3);
+    animation:avatarIn .7s var(--ease-spring) both;
+  }
+  .avatar-status{
+    position:absolute;right:-5px;bottom:-5px;
+    width:16px;height:16px;border-radius:50%;
+    background:var(--success);border:3px solid var(--bg);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 25%,transparent),0 0 12px var(--success);
+  }
+
+  .hero-text{min-width:0;}
+  .hero-eyebrow{
+    font-family:var(--font-mono);font-size:11px;font-weight:600;
+    letter-spacing:.16em;color:var(--accent);text-transform:uppercase;
+    margin-bottom:12px;animation:fadeUp .6s var(--ease) .05s both;
+  }
+  .hero-eyebrow::before{content:"// ";}
+  .hero-text h1{
+    font-family:var(--font-display);
+    font-size:clamp(36px,5.4vw,56px);font-weight:700;
+    letter-spacing:-.02em;line-height:1.12;
+    color:var(--ink);
+    background:linear-gradient(100deg,var(--ink) 18%,var(--accent) 96%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:fadeUp .6s var(--ease) .1s both;
+  }
+  .hero-period{-webkit-text-fill-color:var(--accent-2);color:var(--accent-2);}
+  .hero-text .tagline{
+    margin-top:18px;font-size:15.5px;color:var(--ink-2);
+    max-width:620px;line-height:1.95;
+    animation:fadeUp .6s var(--ease) .18s both;
+  }
+  .hero-text .tagline em{
+    font-style:normal;color:var(--accent);font-weight:600;
+    border-bottom:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+  }
+
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;
+    animation:fadeUp .6s var(--ease) .26s both;
+  }
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);
+    padding:8px 13px;border-radius:var(--r-sm);
+    background:var(--surface);border:1px solid var(--line-2);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .meta-chip .mini-dot{
+    width:5px;height:5px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 8px var(--accent);
+  }
+  a.meta-chip{transition:all .22s var(--ease);}
+  a.meta-chip:hover{
+    border-color:var(--accent);color:var(--accent);transform:translateY(-2px);
+    box-shadow:0 0 18px -6px var(--accent-glow);
+  }
+  a.meta-chip .arrow{font-size:10px;opacity:.65;}
+
+  /* ===================== 两栏布局 ===================== */
+  .layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 280px;
+    gap:64px;padding:64px 0 96px;align-items:start;
+  }
+  .sidebar{position:sticky;top:96px;}
+
+  /* ===================== 文章列表 ===================== */
+  .list-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;margin-bottom:26px;
+  }
+  .list-head h2{
+    font-family:var(--font-display);font-size:23px;font-weight:700;
+    color:var(--ink);display:flex;align-items:center;gap:11px;letter-spacing:-.01em;
+  }
+  .list-head h2::before{
+    content:"";width:5px;height:18px;border-radius:2px;flex:none;
+    background:linear-gradient(var(--accent),var(--accent-2));
+    box-shadow:0 0 12px -2px var(--accent-glow);
+  }
+  .list-head span{
+    font-family:var(--font-mono);font-size:11px;
+    color:var(--muted);letter-spacing:.04em;
+  }
+
+  .post-list{display:grid;gap:16px;}
+  .post-card{
+    position:relative;
+    display:grid;grid-template-columns:46px minmax(0,1fr) 20px;gap:16px;
+    padding:26px 26px 26px 22px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
+    animation:fadeUp .55s var(--ease) both;
+  }
+  .post-card::before{
+    content:"";position:absolute;left:0;top:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    box-shadow:0 0 12px var(--accent-glow);transition:width .4s var(--ease);
+  }
+  .post-card::after{
+    content:"";position:absolute;top:12px;right:12px;width:10px;height:10px;
+    border-top:1px solid var(--line-2);border-right:1px solid var(--line-2);
+    transition:border-color .3s;
+  }
+  .post-card:hover{
+    transform:translateY(-4px);
+    border-color:color-mix(in srgb,var(--accent) 38%,var(--line));
+    box-shadow:var(--shadow-lg);
+  }
+  .post-card:hover::before{width:100%;}
+  .post-card:hover::after{border-color:var(--accent);}
+
+  .post-index{
+    font-family:var(--font-mono);font-size:12px;font-weight:600;
+    color:var(--faint);padding-top:5px;letter-spacing:.02em;
+    transition:color .3s,text-shadow .3s;
+  }
+  .post-index::after{content:" /";color:var(--line-2);}
+  .post-card:hover .post-index{color:var(--accent);text-shadow:0 0 12px var(--accent-glow);}
+  .post-content{min-width:0;}
+  .post-meta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+    font-family:var(--font-mono);font-size:11px;color:var(--muted);
+    margin-bottom:11px;letter-spacing:.02em;
+  }
+  .post-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line-2);}
+  .post-meta .status{
+    color:var(--accent);background:var(--accent-soft);
+    border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+    padding:2px 9px;border-radius:var(--r-pill);
+    font-family:var(--font-sans);font-size:10.5px;font-weight:600;
+    box-shadow:0 0 12px -6px var(--accent-glow);
+  }
+  .post-title{
+    display:inline;
+    font-family:var(--font-display);font-size:19.5px;font-weight:700;
+    color:var(--ink);line-height:1.55;letter-spacing:-.005em;
+    background-image:linear-gradient(90deg,var(--accent),var(--accent-2));
+    background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    transition:background-size .35s var(--ease),color .25s;
+  }
+  .post-card:hover .post-title{color:var(--accent);background-size:100% 1px;}
+  .post-excerpt{margin-top:11px;font-size:14px;color:var(--ink-2);line-height:1.85;}
+  .post-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+  .tag{
+    font-family:var(--font-mono);font-size:10.5px;
+    padding:4px 10px;border-radius:5px;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+    transition:all .22s var(--ease);
+  }
+  .post-card .tag:hover,.tag-cloud .tag:hover,.skill-row .tag:hover{
+    border-color:var(--accent);color:var(--accent);
+    background:var(--accent-soft);box-shadow:0 0 14px -6px var(--accent-glow);
+  }
+  .post-arrow{
+    align-self:start;justify-self:end;
+    font-family:var(--font-mono);font-size:15px;color:var(--faint);
+    transition:all .3s var(--ease);
+  }
+  .post-card:hover .post-arrow{
+    color:var(--accent);transform:translate(3px,-3px);text-shadow:0 0 10px var(--accent-glow);
+  }
+
+  /* ===================== 侧栏 ===================== */
+  .side-block{margin-bottom:36px;}
+  .side-title{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .side-title::before{content:"›";color:var(--accent-2);font-weight:700;font-size:14px;}
+  .about-card{
+    position:relative;overflow:hidden;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-lg);padding:22px;font-size:13.5px;line-height:1.9;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:var(--shadow-sm);
+  }
+  .about-card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    box-shadow:0 0 14px -3px var(--accent-glow);
+  }
+  .about-card strong{color:var(--ink);font-weight:700;}
+  .about-link{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font-mono);font-size:12px;font-weight:600;
+    color:var(--accent);margin-top:14px;transition:gap .2s,text-shadow .2s;
+  }
+  .about-link:hover{gap:11px;text-shadow:0 0 12px var(--accent-glow);}
+  .side-list{list-style:none;display:grid;gap:2px;}
+  .side-list a{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:13px;color:var(--ink-2);padding:10px 12px;border-radius:var(--r-sm);
+    transition:all .2s var(--ease);
+  }
+  .side-list a:hover{
+    background:var(--surface-2);color:var(--accent);padding-left:16px;
+    box-shadow:inset 2px 0 0 var(--accent);
+  }
+  .side-list .n{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);flex:none;}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag-cloud .tag{cursor:pointer;background:var(--surface-2);}
+
+  /* ===================== 文章详情 ===================== */
+  .article{padding:64px 0 100px;}
+  .article-back{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;color:var(--muted);
+    margin-bottom:34px;padding:9px 15px;border-radius:var(--r-pill);
+    border:1px solid var(--line-2);background:var(--surface);
+    transition:all .22s var(--ease);
+  }
+  .article-back:hover{
+    color:var(--accent);border-color:var(--accent);transform:translateX(-3px);
+    box-shadow:0 0 16px -6px var(--accent-glow);
+  }
+  .article-head{
+    position:relative;margin-bottom:42px;padding-bottom:34px;
+    border-bottom:1px solid var(--line);
+  }
+  .article-head::after{
+    content:"";position:absolute;left:0;bottom:-1px;width:80px;height:1px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    box-shadow:0 0 10px var(--accent-glow);
+  }
+  .article-head .post-meta{margin-bottom:18px;}
+  .article-head h1{
+    font-family:var(--font-display);font-size:clamp(27px,4vw,40px);font-weight:700;
+    color:var(--ink);line-height:1.38;letter-spacing:-.015em;
+  }
+  .article-body{font-size:15.5px;line-height:2.0;color:var(--ink-2);}
+  .article-body p{margin-bottom:22px;}
+  .article-body p:last-child{margin-bottom:0;}
+  .article-body strong{color:var(--ink);font-weight:700;}
+  .article-body em{
+    font-style:normal;color:var(--accent);font-weight:600;
+    border-bottom:1px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+  }
+  .article-body h2{
+    display:flex;align-items:center;gap:11px;
+    font-family:var(--font-display);font-size:20px;font-weight:700;
+    color:var(--ink);margin:44px 0 18px;letter-spacing:-.01em;
+  }
+  .article-body h2::before{
+    content:"";width:4px;height:18px;border-radius:2px;flex:none;
+    background:linear-gradient(var(--accent),var(--accent-2));
+    box-shadow:0 0 12px -2px var(--accent-glow);
+  }
+  .article-body ul{margin:0 0 22px;padding-left:0;list-style:none;}
+  .article-body ul li{position:relative;padding-left:20px;margin-bottom:10px;}
+  .article-body ul li::before{
+    content:"";position:absolute;left:2px;top:.85em;width:7px;height:2px;border-radius:2px;
+    background:var(--accent);box-shadow:0 0 8px var(--accent-glow);
+  }
+  .article-body blockquote{
+    position:relative;margin:28px 0;padding:20px 24px 20px 40px;
+    border-left:2px solid var(--accent);
+    background:linear-gradient(90deg,var(--accent-soft),transparent);
+    border-radius:0 var(--r-md) var(--r-md) 0;
+    font-size:15px;color:var(--ink);
+  }
+  .article-body blockquote::before{
+    content:"\201C";position:absolute;left:13px;top:8px;
+    font-family:var(--font-display);font-size:32px;
+    color:var(--accent);opacity:.4;line-height:1;
+  }
+  code{
+    font-family:var(--font-mono);font-size:.86em;
+    background:var(--code-bg);color:var(--accent);
+    padding:2px 7px;border-radius:5px;border:1px solid var(--line);
+  }
+  pre{
+    position:relative;margin:26px 0;padding:38px 22px 20px;
+    background:var(--code-bg);border:1px solid var(--line);
+    border-radius:var(--r-md);overflow-x:auto;
+    font-family:var(--font-mono);font-size:12.5px;line-height:1.8;
+    color:var(--ink-2);
+    box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 10%,transparent);
+  }
+  pre::before{
+    content:"";position:absolute;top:14px;left:16px;
+    width:8px;height:8px;border-radius:50%;
+    background:#ff5f57;box-shadow:14px 0 0 #febc2e,28px 0 0 #28c840;
+  }
+  pre::after{
+    content:"TERMINAL";position:absolute;top:11px;right:16px;
+    font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--faint);
+  }
+  pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit;}
+  .article-foot{
+    margin-top:48px;padding-top:26px;
+    border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;
+  }
+
+  /* ===================== 关于页 ===================== */
+  .about-page{padding:64px 0 100px;}
+  .about-page h1{
+    font-family:var(--font-display);font-size:clamp(30px,4vw,40px);font-weight:700;
+    color:var(--ink);margin-bottom:12px;letter-spacing:-.015em;
+  }
+  .about-lead{
+    font-size:15px;color:var(--muted);
+    margin-bottom:44px;padding-bottom:30px;border-bottom:1px solid var(--line);
+  }
+  .resume-block{margin-bottom:44px;}
+  .resume-block h2{
+    display:flex;align-items:center;gap:11px;
+    font-family:var(--font-display);font-size:19px;font-weight:700;
+    color:var(--ink);margin-bottom:20px;
+  }
+  .resume-block h2::before{
+    content:"";width:4px;height:16px;border-radius:2px;flex:none;
+    background:linear-gradient(var(--accent),var(--accent-2));
+    box-shadow:0 0 12px -2px var(--accent-glow);
+  }
+  .resume-intro{font-size:14.5px;line-height:1.9;}
+  .timeline{position:relative;padding-left:26px;border-left:1px solid var(--line);}
+  .tl-item{position:relative;padding-bottom:30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-31px;top:7px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-2),0 0 12px var(--accent-glow);
+  }
+  .tl-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;}
+  .tl-head h3{font-size:16px;color:var(--ink);font-weight:700;}
+  .tl-date{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);}
+  .tl-sub{font-size:12.5px;color:var(--muted);margin:5px 0 12px;}
+  .tl-body{font-size:14px;line-height:1.9;}
+  .tl-body ul{list-style:none;padding:0;margin:0;}
+  .tl-body ul li{position:relative;padding-left:18px;margin-bottom:7px;}
+  .tl-body ul li::before{
+    content:"";position:absolute;left:1px;top:.85em;
+    width:6px;height:2px;background:var(--muted);border-radius:2px;
+  }
+  .skill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .skill-row .tag{
+    font-family:var(--font-sans);font-size:12px;padding:6px 12px;
+    background:var(--surface-solid);
+  }
+  .contact-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--r-lg);padding:6px 22px;box-shadow:var(--shadow-sm);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;
+    padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-key{
+    font-family:var(--font-mono);font-size:11.5px;
+    color:var(--accent);min-width:64px;flex:none;
+  }
+  .contact-row a{
+    color:var(--ink-2);font-weight:500;
+    transition:color .2s,text-shadow .2s;
+  }
+  .contact-row a:hover{color:var(--accent);text-shadow:0 0 12px var(--accent-glow);}
+
+  /* ===================== 页脚 ===================== */
+  .site-footer{
+    position:relative;border-top:1px solid var(--line);
+    padding:36px 0 44px;font-size:12.5px;color:var(--muted);
+    background:var(--bg-2);
+    background:color-mix(in srgb,var(--bg-2) 60%,var(--bg));
+  }
+  .site-footer::before{
+    content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 40%,transparent),transparent);
+  }
+  .footer-inner{
+    max-width:1120px;margin:0 auto;padding:0 32px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .footer-inner .copy{font-family:var(--font-mono);font-size:11px;letter-spacing:.02em;}
+  .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+  .footer-inner a{color:var(--muted);transition:color .2s,text-shadow .2s;}
+  .footer-inner a:hover{color:var(--accent);text-shadow:0 0 10px var(--accent-glow);}
+  .footer-sep{color:var(--line-2);}
+
+  /* ===================== 动效 ===================== */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes avatarIn{
+    from{opacity:0;transform:scale(.82) rotate(-6deg);}
+    to{opacity:1;transform:scale(1) rotate(0);}
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes spinReverse{to{transform:rotate(-360deg);}}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 4px var(--accent-soft),0 0 12px var(--accent-glow);}
+    50%{box-shadow:0 0 0 6px var(--accent-soft),0 0 20px var(--accent-glow);}
+  }
+
+  /* ===================== 响应式 ===================== */
+  @media (max-width:960px){
+    .layout{grid-template-columns:1fr;gap:56px;}
+    .sidebar{
+      position:static;
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:24px 36px;
+    }
+    .side-block{margin-bottom:0;}
+  }
+
+  @media (max-width:760px){
+    .wrap,.narrow,.header-inner,.footer-inner{padding-left:20px;padding-right:20px;}
+    .header-inner{height:62px;}
+    .hero{padding:64px 0 52px;}
+    .hero-inner{flex-direction:column;gap:24px;}
+    .hero-text h1{font-size:clamp(34px,8vw,46px);}
+    .layout{padding:48px 0 72px;}
+    .list-head h2{font-size:21px;}
+    .brand small{display:none;}
+    .article,.about-page{padding:44px 0 72px;}
+    .article-body{font-size:15px;line-height:1.95;}
+    .article-head h1,.about-page h1{font-size:clamp(24px,6vw,32px);}
+  }
+
+  @media (max-width:520px){
+    body{font-size:14px;}
+    .header-inner{padding:0 16px;}
+    .brand{font-size:17px;gap:8px;}
+    .nav{gap:0;}
+    .nav a{padding:7px 8px;font-size:11.5px;}
+    .nav a::before{display:none;}
+    .theme-btn{width:32px;height:32px;margin-left:6px;font-size:14px;}
+    .wrap,.narrow,.footer-inner{padding-left:16px;padding-right:16px;}
+    .hero{padding:56px 0 44px;}
+    .avatar{width:76px;height:76px;font-size:34px;border-radius:16px;}
+    .avatar-wrap::before{inset:-6px;border-radius:21px;}
+    .avatar-wrap::after{inset:-2px;border-radius:17px;}
+    .post-card{grid-template-columns:1fr;gap:0;padding:22px 18px;}
+    .post-index,.post-arrow{display:none;}
+    .post-title{font-size:17.5px;}
+    .meta-chip{font-size:10.5px;padding:6px 10px;}
+    .article-body{font-size:14.5px;}
+    .article-body h2{font-size:18px;}
+    .contact-row{padding:11px 0;}
+  }
+
+  /* ===================== 无障碍：减少动效 ===================== */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+
+  /* ===================== 打印 ===================== */
+  @media print{
+    .site-header,.site-footer,.theme-btn,.article-back{display:none;}
+    body{background:#fff;color:#000;}
+    body::before,body::after{display:none;}
+    .post-card,.about-card,.contact-card{box-shadow:none;border-color:#ccc;}
+    a{color:inherit;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/">
+      <span class="dot"></span>
+      姜景宸 <small>/ JINGCHEN.DEV</small>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">文章</a>
+      <a href="#/about" data-nav="about">关于</a>
+      <button class="theme-btn" id="themeBtn" title="切换主题" aria-label="切换主题">☀</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="copy">© 2026 姜景宸 · 前端开发 / To B</span>
+    <span class="footer-links">
+      <a href="https://github.com/alphasogen" target="_blank" rel="noopener">GitHub</a>
+      <span class="footer-sep">·</span>
+      <a href="http://8.163.106.8" target="_blank" rel="noopener">个人网站</a>
+      <span class="footer-sep">·</span>
+      <a href="https://alphasogen2026.github.io/ai-agent-portfolio/" target="_blank" rel="noopener">作品集</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ===================== 文章数据 ===================== */
+const POSTS = [
+  {
+    id: 'crm',
+    title: '零依赖 Node 后端：用 5 个内置模块搭一个可演示的 CRM',
+    date: '2026-10-18',
+    status: '开发中',
+    tags: ['Node.js','SSE','RBAC','B端'],
+    excerpt: '没有 Express，没有数据库，一个 server.js 文件，双击就能跑。记录一次把 B 端原型做成可现场演示的东西的尝试。',
+    body: `
+<p>做这个 CRM 的起点很朴素：客户在现场，网络不一定好，装环境不一定顺利。所以目标从一开始就不是"上一个系统"，而是<em>一个拷进 U 盘、双击就能演示的原型</em>。</p>
+<h2>为什么不用框架</h2>
+<p>Express 很好，但引入它意味着 <code>node_modules</code>、意味着 <code>npm install</code>、意味着现场可能卡在装依赖上。于是后端只用 Node 内置的五个模块：<code>http</code>、<code>fs</code>、<code>path</code>、<code>crypto</code>、<code>child_process</code>。一个 <code>server.js</code>，<code>node server.js</code> 就起来了。</p>
+<h2>鉴权是自己写的</h2>
+<p>没有会话表，Token 用 HMAC-SHA256 签：<code>base64url(payload).base64url(signature)</code>，密码用 <code>scryptSync</code> 加盐哈希，TTL 7 天。不是因为我喜欢造轮子，是因为<strong>零依赖的前提下，这是最省事的正确做法</strong>。</p>
+<pre><code>const sig = crypto.createHmac('sha256', SECRET)
+  .update(payloadB64).digest('base64url');</code></pre>
+<h2>SSE，不是轮询</h2>
+<p>前端用 <code>EventSource</code> 连 <code>/api/events?token=xxx</code>，服务端用 <code>Set</code> 维护连接，任何写操作完成后 <code>broadcast({type:'changed'})</code>，前端收到就重载。这是真·实时，不是每三秒问一次服务器。</p>
+<h2>原子落盘这件事</h2>
+<p>数据存 <code>db.json</code>。直接 <code>writeFileSync</code> 有个致命问题：写到一半断电，文件就废了。所以先写临时文件，再 <code>renameSync</code> 覆盖——这是生产级细节，踩过才知道疼。</p>
+<blockquote>打包成 exe 之后还有坑：静态资源要读 exe 内快照，数据要写 exe 同级的 data 目录，否则关掉程序数据就没了。这个坑我踩过。</blockquote>
+<h2>权限是菜单级 + 数据级</h2>
+<p><code>MENUS</code> 里每个菜单带 <code>roles: ['admin','member']</code>，<code>visibleMenus()</code> 按角色过滤；数据层再用 <code>scopeCustomers</code> 按 <code>ownerId</code> 过滤。权限不只是藏按钮，是两层拦。</p>
+<h2>现在到哪了</h2>
+<p>客户 CRUD、跟进记录、阶段流转、签约确认、回款台账、逾期预警、丢单复盘、目标管理、人员排行、分析报表——12 个菜单已经跑通。Agent 获客、企微 AI RAG、意向评分、回款闭环联动还在<em>开发中 / 规划中</em>，这部分我不会写成已完成。</p>
+`
+  },
+  {
+    id: 'budget',
+    title: '单文件离线工具的设计哲学：40 个 CSS 变量与一个 P&amp;L 引擎',
+    date: '2026-08-22',
+    status: '',
+    tags: ['CSS','HTML5','财务测算','离线工具'],
+    excerpt: '面向小微商户的预算工具，不部署、不上传、双击即用。聊聊为什么"零构建"反而更难。',
+    body: `
+<p>Alpha·SoGEN 预算工作台是一个单文件工具：纯原生 HTML5 + CSS3 + ES6+，零框架、零构建、零后端，双击打开就能用，数据全程不落云端。</p>
+<h2>为什么坚持单文件</h2>
+<p>使用者是中小微企业主、门店老板。他们不会为了算一次保本点去注册账号、装 App、连服务器。所以整个工具必须<em>打开即用、关掉即走</em>。</p>
+<h2>设计令牌系统</h2>
+<p>在 <code>:root</code> 里建了将近 40 个 CSS 变量：色彩、圆角、阴影、字体层级。换肤和主题迁移零业务改动。数字统一 <code>tabular-nums</code> 等宽对齐——财务表格最忌讳数字跳来跳去。</p>
+<pre><code>:root{
+  --font-num: 700 15px/1.5 var(--mono);
+  --ink-1:#1a1a1a; --ink-2:#4a4a4a;
+  --radius:10px; --shadow:0 2px 12px rgba(0,0,0,.06);
+}</code></pre>
+<h2>P&amp;L 全口径测算</h2>
+<p>营业收入、变动成本、固定成本、折旧摊销、所得税，一次录入，实时联动输出五个指标：边际贡献率、盈亏平衡收入、安全边际率、现金周期、净利润。公式全部手写校验，规避除零和口径不一致。</p>
+<h2>三情景沙盘</h2>
+<p>保守（-10%）/ 基准 / 进取（+10%）三档同步推演，联动营运资金缺口、经营净现金流和期末现金。经营者不需要看三张表，看一个对比就够了。</p>
+<h2>隐私边界前置</h2>
+<p>工具顶部有一条安全声明条，明确写着"数据仅存浏览器本地、禁止部署公网"。配合 LocalStorage 持久化和保存/加载/重置参数，使用者知道自己的经营数据没有离开这台电脑。</p>
+<blockquote>无障碍也做了：<code>:focus-visible</code> 焦点环、<code>.sr-only</code> 屏读支持、<code>viewport-fit=cover</code> 刘海屏适配，桌面和手机双端布局。</blockquote>
+<p>零构建不是偷懒，是把复杂度全部前置到设计阶段。<strong>没有工具链帮你兜底，每一个细节都得自己想到。</strong></p>
+`
+  },
+  {
+    id: 'sinopec',
+    title: '从加油站门店调研到 B 端原型：一次 0 到 1 的交付',
+    date: '2026-07-15',
+    status: '',
+    tags: ['Vue','Element UI','现场调研','中石化'],
+    excerpt: '客户是中国石化的加油站门店。效率数据未满 3 个月不披露，但过程可以聊。',
+    body: `
+<p>这个项目的客户是<strong>中国石化的加油站门店</strong>。需求不是从文档里来的，是从站长的工作台上来的。</p>
+<h2>先蹲现场，再谈原型</h2>
+<p>客户跟进、标签体系、意向流转——这些词在需求文档里都很漂亮，但到了门店，站长关心的是"今天这个客户我记在哪"。所以第一步是把非标准化的跟进流程，一条一条梳理成可抽象的节点。</p>
+<h2>Element UI 二次封装</h2>
+<p>重复表单太多，于是基于 Element UI 封装了动态表单组件和可配置表格组件，表单 JSON 化配置。后续同类页面开发效率明显提升——这是 B 端项目里最划算的投入。</p>
+<h2>长列表的卡顿</h2>
+<p>客户列表数据量一大，首屏就卡。引入虚拟列表 / 分页懒加载之后，滚动和加载都顺了。这类优化在演示现场很直观：<em>顺和卡，客户一眼就能看出来</em>。</p>
+<h2>请求层统一收口</h2>
+<p>封装 Axios 拦截器，统一处理 Token 鉴权和全局异常报错。业务代码里不再到处写 try/catch，出错也有统一提示。</p>
+<h2>关于数据</h2>
+<p>项目完成了从 0 到 1 的业务原型验证，推进了客户现场演示与验收。关于效率提升的具体数字，<strong>客户未满 3 个月，暂不披露</strong>——这一点我宁愿空着，也不编一个好看的百分比。</p>
+<p>演示入口：<code>alphasogen2026.github.io/ai-agent-portfolio</code></p>
+`
+  },
+  {
+    id: 'station',
+    title: '实习半年，我独立做了一个《油站经营台》',
+    date: '2025-09-10',
+    status: '',
+    tags: ['实习','本地存储','数据校验'],
+    excerpt: '营收核算、库存预警、人员设备台账。一个人从 0 写到 1。',
+    body: `
+<p>2025 年 2 月到 9 月，在珠海保税区光联通讯技术有限公司做前端开发实习。半年里主要做了一件事：独立开发业务管理工具《油站经营台》。</p>
+<h2>覆盖了什么</h2>
+<p>加油机营收核算、油品库存管理、人员设备台账。三个模块看起来不复杂，但每一个都要求数据准确——营收算错一块钱，账就对不上。</p>
+<h2>营收核算与库存预警</h2>
+<p>负责这两个核心模块的开发。营收数据校验逻辑做了优化，确保录入和计算的口径一致；库存预警要做到实时，靠的是数据增量同步机制，而不是每次全量刷新。</p>
+<h2>单例模式管理状态</h2>
+<p>应用状态用单例模式管理，模块之间解耦，代码可维护性好了不少。一个人写项目，最怕的是三个月后自己都看不懂。</p>
+<blockquote>本地存储效率和数据稳定性是这类离线业务工具的命门。做得越久越明白：<strong>能用不难，可靠才难。</strong></blockquote>
+<p>这段实习给我的最大收获，不是写了多少行代码，而是第一次完整地为一个真实业务场景负责到底。</p>
+`
+  }
+];
+
+/* ===================== 工具函数 ===================== */
+function readingTime(html){
+  const text = html.replace(/<[^>]+>/g,'');
+  return Math.max(1, Math.round(text.length / 350)) + ' 分钟';
+}
+
+function formatDate(s){
+  const [y,m,d] = s.split('-');
+  return y + ' 年 ' + parseInt(m) + ' 月 ' + parseInt(d) + ' 日';
+}
+
+/* ===================== 首页 ===================== */
+function renderHome(){
+  const list = POSTS.map((p, i) => `
+    <article class="post-card" style="animation-delay:${(i * 0.07).toFixed(2)}s">
+      <div class="post-index">${String(i + 1).padStart(2, '0')}</div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>${formatDate(p.date)}</span>
+          <span class="dot"></span>
+          <span>${readingTime(p.body)}</span>
+          ${p.status ? `<span class="dot"></span><span class="status">${p.status}</span>` : ''}
+        </div>
+        <a href="#/post/${p.id}"><h2 class="post-title">${p.title}</h2></a>
+        <p class="post-excerpt">${p.excerpt}</p>
+        <div class="post-tags">
+          ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <span class="post-arrow" aria-hidden="true">↗</span>
+    </article>
+  `).join('');
+
+  return `
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="avatar-wrap">
+        <div class="avatar">姜</div>
+        <span class="avatar-status" title="开放机会"></span>
+      </div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">FRONTEND_DEV · TO B</div>
+        <h1>姜景宸<span class="hero-period">.</span></h1>
+        <p class="tagline">
+          前端开发，主攻 <em>To B / B 端方向</em>。
+          能独立完成需求调研、流程拆解、原型设计到前端 Demo 交付；
+          有中国石化加油站门店等线下场景的调研与客户现场演示经验。
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip"><span class="mini-dot"></span>广州</span>
+          <span class="meta-chip">期望薪资面议（实习·校招）</span>
+          <a class="meta-chip" href="https://github.com/alphasogen" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+          <a class="meta-chip" href="http://8.163.106.8" target="_blank" rel="noopener">个人网站 <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <section>
+      <div class="list-head">
+        <h2>文章</h2>
+        <span>${POSTS.length} 篇 · 按时间倒序</span>
+      </div>
+      <div class="post-list">${list}</div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="side-block">
+        <div class="side-title">关于</div>
+        <div class="about-card">
+          <strong>姜景宸</strong>，计算机应用技术专业在读。
+          主攻 Vue3 工程化与 B 端系统，了解 Node.js / C#。
+          写过离线预算工具、零依赖 Node CRM、门店经营系统。
+          <a href="#/about" class="about-link">查看完整简历 <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">标签</div>
+        <div class="tag-cloud">
+          ${[...new Set(POSTS.flatMap(p => p.tags))].map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">归档</div>
+        <ul class="side-list">
+          ${POSTS.map(p => `
+            <li><a href="#/post/${p.id}">
+              <span>${p.title.slice(0,12)}…</span>
+              <span class="n">${p.date.slice(0,7)}</span>
+            </a></li>
+          `).join('')}
+        </ul>
+      </div>
+    </aside>
+  </div>
+  `;
+}
+
+/* ===================== 文章详情 ===================== */
+function renderPost(id){
+  const p = POSTS.find(x => x.id === id);
+  if(!p) return `<div class="narrow article"><p>文章不存在。<a href="#/" style="color:var(--accent)">返回首页</a></p></div>`;
+
+  return `
+  <article class="article">
+    <div class="narrow">
+      <a class="article-back" href="#/"><span aria-hidden="true">←</span> 返回文章列表</a>
+
+      <header class="article-head">
+        <div class="post-meta">
+          <span>${formatDate(p.date)}</span>
+          <span class="dot"></span>
+          <span>${readingTime(p.body)}</span>
+          ${p.status ? `<span class="dot"></span><span class="status">${p.status}</span>` : ''}
+        </div>
+        <h1>${p.title}</h1>
+      </header>
+
+      <div class="article-body">${p.body}</div>
+
+      <div class="article-foot">
+        ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+    </div>
+  </article>
+  `;
+}
+
+/* ===================== 关于页 ===================== */
+function renderAbout(){
+  return `
+  <section class="about-page">
+    <div class="narrow">
+      <h1>关于我</h1>
+      <p class="about-lead">
+        姜景宸，前端开发，主攻 To B / B 端方向。下面是完整简历。
+      </p>
+
+      <div class="resume-block">
+        <h2>个人概述</h2>
+        <p class="resume-intro">
+          计算机应用技术专业在读，<strong>主攻 To B / B端前端</strong>。
+          能独立完成从需求调研、业务流程拆解、原型设计到前端 Demo 交付的全流程；
+          有中国石化加油站门店等线下场景调研与客户现场演示经验，
+          擅长把非标准化流程抽象为线索流转、权限控制、台账管理等前端核心模块。
+        </p>
+      </div>
+
+      <div class="resume-block">
+        <h2>专业技能</h2>
+        <div class="skill-row">
+          <span class="tag">Vue2 / Vue3</span>
+          <span class="tag">HTML5 / CSS3</span>
+          <span class="tag">ES6+</span>
+          <span class="tag">Element UI</span>
+          <span class="tag">Ant Design</span>
+          <span class="tag">React 基础</span>
+        </div>
+        <div class="skill-row">
+          <span class="tag">Git</span>
+          <span class="tag">Vite / Webpack</span>
+          <span class="tag">LocalStorage</span>
+          <span class="tag">IndexedDB</span>
+          <span class="tag">Axios / Fetch</span>
+        </div>
+        <div class="skill-row">
+          <span class="tag">Node.js 内置模块</span>
+          <span class="tag">C# 基础</span>
+          <span class="tag">Python 脚本</span>
+        </div>
+        <div class="skill-row">
+          <span class="tag">Figma</span>
+          <span class="tag">Axure</span>
+          <span class="tag">B端 CRM / ERP</span>
+          <span class="tag">预算台梳理</span>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>工作经历</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>珠海保税区光联通讯技术有限公司</h3>
+              <span class="tl-date">2025.02 – 2025.09</span>
+            </div>
+            <div class="tl-sub">前端开发实习生</div>
+            <div class="tl-body">
+              <ul>
+                <li>独立开发业务管理工具《油站经营台》，覆盖加油机营收核算、油品库存管理及人员设备台账。</li>
+                <li>负责营收核算与库存预警模块，优化营收数据校验逻辑；实现数据增量同步机制。</li>
+                <li>采用单例模式管理应用状态，保障代码可维护性与模块解耦。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>项目经历</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>客户跟进 CRM</h3>
+              <span class="tl-date">2026.10 – 至今</span>
+            </div>
+            <div class="tl-sub">独立开发者 · 零依赖 Node 后端 + 原生前端 · 开发中</div>
+            <div class="tl-body">
+              <ul>
+                <li>仅用 http / fs / path / crypto / child_process 五个内置模块，单文件 server.js 启动。</li>
+                <li>自研 Token 鉴权（HMAC-SHA256 + scrypt），SSE 实时推送，JSON 原子落盘。</li>
+                <li>RBAC 菜单级 + 数据级权限，12 个菜单业务闭环。</li>
+                <li>Agent 获客 / 企微 AI RAG / 意向评分 / 回款闭环联动为开发中规划。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>Alpha·SoGEN 预算工作台</h3>
+              <span class="tl-date">2026.08 – 至今</span>
+            </div>
+            <div class="tl-sub">独立开发者 · 单文件离线经营测算工具</div>
+            <div class="tl-body">
+              <ul>
+                <li>纯原生 HTML5 + CSS3 + ES6+，零框架、零构建、零后端。</li>
+                <li>:root 内建近 40 个 CSS 变量；tabular-nums 等宽对齐。</li>
+                <li>P&amp;L 全口径测算 + 三情景沙盘 + LocalStorage 持久化。</li>
+                <li>数据仅存浏览器本地，禁止部署公网。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>中国石化加油站门店经营管理系统</h3>
+              <span class="tl-date">2026.07 – 至今</span>
+            </div>
+            <div class="tl-sub">前端开发者 · Vue + Element UI</div>
+            <div class="tl-body">
+              <ul>
+                <li>基于 Element UI 二次封装动态表单与可配置表格，表单 JSON 化配置。</li>
+                <li>封装 Axios 拦截，统一 Token 鉴权与全局异常；虚拟列表 / 分页懒加载优化长列表。</li>
+                <li>深入门店现场调研，将非标流程抽象为前端核心模块。</li>
+                <li>完成 0 到 1 业务原型验证；效率数据客户未满 3 个月暂不披露。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>教育经历</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>贵阳职业技术学院</h3>
+              <span class="tl-date">2024 – 2027</span>
+            </div>
+            <div class="tl-sub">大专 · 计算机应用技术</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3>贵州大学计算机科学与技术学院</h3>
+              <span class="tl-date">2027 – 2028</span>
+            </div>
+            <div class="tl-sub">本科（拟专升本，1 年制）· 人工智能</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>荣誉证书</h2>
+        <div class="skill-row">
+          <span class="tag">FDE 中级证书</span>
+          <span class="tag">飞书认证 FDE</span>
+          <span class="tag">CAD 设计大赛</span>
+        </div>
+      </div>
+
+      <div class="resume-block">
+        <h2>联系方式</h2>
+        <div class="contact-card">
+          <div class="contact-row"><span class="contact-key">电话</span><span>13075284931</span></div>
+          <div class="contact-row"><span class="contact-key">邮箱</span><a href="mailto:13075284931@163.com">13075284931@163.com</a></div>
+          <div class="contact-row"><span class="contact-key">GitHub</span><a href="https://github.com/alphasogen" target="_blank" rel="noopener">github.com/alphasogen</a></div>
+          <div class="contact-row"><span class="contact-key">个人网站</span><a href="http://8.163.106.8" target="_blank" rel="noopener">8.163.106.8</a></div>
+          <div class="contact-row"><span class="contact-key">作品集</span><a href="https://alphasogen2026.github.io/ai-agent-portfolio/" target="_blank" rel="noopener">ai-agent-portfolio</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+/* ===================== 路由 ===================== */
+const app = document.getElementById('app');
+
+function route(){
+  const hash = location.hash || '#/';
+  const navLinks = document.querySelectorAll('.nav a[data-nav]');
+  navLinks.forEach(a => a.classList.remove('active'));
+
+  if(hash.startsWith('#/post/')){
+    const id = hash.replace('#/post/','');
+    app.innerHTML = renderPost(id);
+    document.querySelector('[data-nav="home"]').classList.add('active');
+    window.scrollTo(0,0);
+  } else if(hash === '#/about'){
+    app.innerHTML = renderAbout();
+    document.querySelector('[data-nav="about"]').classList.add('active');
+    window.scrollTo(0,0);
+  } else {
+    app.innerHTML = renderHome();
+    document.querySelector('[data-nav="home"]').classList.add('active');
+  }
+}
+
+window.addEventListener('hashchange', route);
+route();
+
+/* ===================== 主题切换 ===================== */
+const themeBtn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('theme-tech');
+document.documentElement.setAttribute('data-theme', saved || 'dark');
+themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme-tech', next);
+  themeBtn.textContent = next === 'dark' ? '☀' : '☾';
+});
+</script>
+</body>
+</html>
